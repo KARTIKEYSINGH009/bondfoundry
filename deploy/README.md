@@ -84,7 +84,7 @@ docker compose run --rm --no-deps --user 0 -v "$PWD/data:/old:ro" agent \
 
 2. **Apply manifests**:
    ```bash
-   kubectl apply -k deploy/kubernetes/
+   kubectl apply -k deploy/kubernetes/base/
    ```
 
 3. **Verify deployment**:

@@ -162,6 +162,24 @@ jobs:
       - name: Agent role prompts match the shared skill blocks
         run: python3 scripts/ci/sync_skills.py --check
 
+  kustomize:
+    name: Kubernetes Kustomize manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Render base and overlays with kubectl kustomize
+        run: |
+          set -euo pipefail
+          for target in deploy/kubernetes/base deploy/kubernetes/overlays/staging deploy/kubernetes/overlays/production; do
+            echo "Building $target"
+            err="$(kubectl kustomize "$target" 2>&1 >/dev/null)"
+            if [ -n "$err" ]; then
+              echo "::error::kubectl kustomize $target emitted warnings or errors:"
+              echo "$err"
+              exit 1
+            fi
+          done
+
   mcp-server-json:
     name: MCP registry server.json is valid
     runs-on: ubuntu-latest

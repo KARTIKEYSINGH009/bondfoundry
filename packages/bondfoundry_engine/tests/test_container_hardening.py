@@ -75,7 +75,7 @@ def test_compose_service_is_hardened(service: str) -> None:
     "manifest", ["api-deployment.yaml", "worker-deployment.yaml", "migration-job.yaml"]
 )
 def test_kubernetes_workloads_are_restricted(manifest: str) -> None:
-    docs = yaml.safe_load_all((REPO_ROOT / "deploy" / "kubernetes" / manifest).read_text())
+    docs = yaml.safe_load_all((REPO_ROOT / "deploy" / "kubernetes" / "base" / manifest).read_text())
     workloads = [d for d in docs if d and d["kind"] in {"Deployment", "Job"}]
     assert workloads
     for workload in workloads:
