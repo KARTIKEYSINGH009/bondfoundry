@@ -10,6 +10,7 @@ import pytest
 from bondfoundry.audit.chain import ZERO_HASH, compute_row_hash
 from bondfoundry.desk import analytics, fix, governance
 from bondfoundry.desk.analytics import BondTerms, CurveNode, MarketInput
+from bondfoundry.pricing_quantlib.conventions import settlement_days_for
 
 VD = date(2025, 6, 2)
 UST = BondTerms(coupon_pct=D("4.25"), maturity_date=date(2033, 11, 15), isin="US91282CJL55")
@@ -25,8 +26,8 @@ def test_module_docstring_describes_per_currency_settlement() -> None:
     assert analytics.__doc__ is not None
     assert "2 weekdays" not in analytics.__doc__
     assert "holiday calendar" in analytics.__doc__
-    assert "USD T+1" in analytics.__doc__
-    assert "EUR T+2" in analytics.__doc__
+    assert f"USD T+{settlement_days_for('USD')}" in analytics.__doc__
+    assert f"EUR T+{settlement_days_for('EUR')}" in analytics.__doc__
     assert "settlement_date" in analytics.__doc__
 
 
